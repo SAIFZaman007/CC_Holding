@@ -8,6 +8,7 @@ describe("content", () => {
 
   it("keeps the brand copy from the approved design", () => {
     expect(brand.name).toBe("Curry Crafted");
+    expect(brand.nameParts.join(" ")).toBe(brand.name); // two-tone wordmark must still read as the brand name
     expect(headline.words).toEqual(["Bold.", "Rich.", "Unforgettable."]);
   });
 });

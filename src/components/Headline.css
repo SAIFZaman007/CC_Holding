@@ -23,7 +23,7 @@
 
 /* ---- Mobile (900 x 1600) ---- */
 .headline__eyebrow {
-  --ax: 443;
+  --ax: 454;
   top: calc(var(--uy) * 462);
   font-family: var(--font-sans);
   font-weight: var(--w-eyebrow);
@@ -37,17 +37,18 @@
 .headline__eyebrow::after {
   content: "";
   position: absolute;
-  top: 54%;
-  width: calc(var(--u) * 75);
+  top: calc(54% - var(--u) * 4);
+  width: calc(var(--u) * 72);
   height: var(--rule-w);
 }
 .headline__eyebrow::before {
   right: calc(100% + var(--u) * 28);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--c-rule) 25%, transparent), var(--c-rule));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c-rule) 55%, transparent), var(--c-rule));
 }
+/* the box ends with 0.54em of trailing letter-spacing, so this rule starts closer to the box than the left one */
 .headline__eyebrow::after {
-  left: calc(100% + var(--u) * 20);
-  background: linear-gradient(90deg, var(--c-rule), color-mix(in srgb, var(--c-rule) 25%, transparent));
+  left: calc(100% + var(--u) * 8);
+  background: linear-gradient(90deg, var(--c-rule), color-mix(in srgb, var(--c-rule) 55%, transparent));
 }
 
 .headline__word {
@@ -114,6 +115,7 @@
   }
   .headline__eyebrow::before,
   .headline__eyebrow::after {
+    top: calc(54% - var(--u) * 1.5);
     width: calc(var(--u) * 77);
     height: var(--rule-w);
     background: var(--c-rule);
@@ -122,7 +124,7 @@
     right: calc(100% + var(--u) * 37);
   }
   .headline__eyebrow::after {
-    left: calc(100% + var(--u) * 27);
+    left: calc(100% + var(--u) * 13);
   }
   .headline__word {
     --ax: 830;

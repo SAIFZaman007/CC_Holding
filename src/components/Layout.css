@@ -10,7 +10,8 @@
 .holding {
   --u: min(calc(100vw / 900), max(calc(100svh / 1600), 0.4px));
   --uy: min(max(var(--u), calc(100svh / 1600)), calc(var(--u) * 1.25));
-  /* Extra width on screens wider than the design: the text stack follows the bowl, the features drift a little. */
+  /* Extra width on screens wider than the design: the text stays centred, the features drift a little and the
+     bowl grows (Backdrop.css) so it keeps the design's distance from the text. */
   --sx: 0px;
   --fx: 0px;
   position: relative;
@@ -34,7 +35,7 @@
     --u: min(calc(100vw / 1672), max(calc(100svh / 941), 0.42px));
     --uy: min(max(var(--u), calc(100svh / 941)), calc(var(--u) * 1.25));
     --slack: max(0px, calc(100vw - var(--u) * 1672));
-    --sx: calc(var(--slack) * 0.85);
+    --sx: calc(var(--slack) * 0.5);
     --fx: calc(var(--slack) * 0.4);
   }
   .stage {

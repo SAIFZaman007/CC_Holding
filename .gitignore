@@ -7,3 +7,7 @@ coverage
 *.tsbuildinfo
 .DS_Store
 npm-debug.log*
+
+# python tool caches
+__pycache__/
+*.pyc

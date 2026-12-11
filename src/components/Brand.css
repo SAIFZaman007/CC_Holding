@@ -29,32 +29,52 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   padding-block: 0.12em;
-  background: var(--c-wordmark);
+}
+/* emerald first word, gold second word; each lit from above like the design's embossed lettering */
+.brand__wm {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+.brand__wm--a {
+  background-image: var(--c-wm-a);
+}
+.brand__wm--b {
+  background-image: var(--c-wm-b);
+}
 
 .brand__tagline {
-  top: calc(var(--uy) * 399);
+  --tr-len: 22.5;
+  --tr-gap: 7;
+  --tr-ls: 0.19em;
+  --tr-w: max(1px, calc(var(--u) * 1.8));
+  top: calc(var(--uy) * 397);
   font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: max(calc(var(--u) * 15), 8px);
-  letter-spacing: 0.24em;
+  font-weight: 500;
+  font-size: max(calc(var(--u) * 17), 8px);
+  letter-spacing: var(--tr-ls);
   text-transform: uppercase;
   color: var(--c-tagline);
 }
 .brand__tagline span {
   display: inline-flex;
   align-items: center;
-  gap: 0.8em;
 }
+/* short rules either side; the right one is pulled back by the trailing letter-spacing so both gaps match */
 .brand__tagline span::before,
 .brand__tagline span::after {
   content: "";
-  width: 1.7em;
-  height: 1px;
-  background: currentColor;
+  flex: none;
+  width: calc(var(--u) * var(--tr-len));
+  height: var(--tr-w);
+  background: var(--c-tag-rule);
+  translate: 0 calc(var(--u) * var(--tr-dy, 1));
+}
+.brand__tagline span::before {
+  margin-right: calc(var(--u) * var(--tr-gap));
+}
+.brand__tagline span::after {
+  margin-left: calc(var(--u) * var(--tr-gap) - var(--tr-ls));
 }
 
 /* ---- Desktop ---- */
@@ -74,9 +94,12 @@
     letter-spacing: 0.02em;
   }
   .brand__tagline {
-    top: calc(var(--uy) * 236);
-    font-size: max(calc(var(--u) * 13.5), 9px);
-    font-weight: 500;
-    letter-spacing: 0.2em;
+    --tr-len: 17;
+    --tr-gap: 7;
+    --tr-ls: 0.2em;
+    --tr-w: max(1px, calc(var(--u) * 1.6));
+    --tr-dy: 1.2;
+    top: calc(var(--uy) * 235);
+    font-size: max(calc(var(--u) * 13.2), 9px);
   }
 }

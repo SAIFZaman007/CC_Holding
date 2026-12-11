@@ -13,7 +13,10 @@ export function Brand() {
         <source media={DESKTOP} srcSet={emblemDesktop} />
         <img className="brand__emblem" src={emblemMobile} alt="" width={434} height={440} decoding="async" fetchPriority="high" />
       </picture>
-      <p className="brand__wordmark">{brand.name}</p>
+      <p className="brand__wordmark">
+        <span className="brand__wm brand__wm--a">{brand.nameParts[0]}</span>{" "}
+        <span className="brand__wm brand__wm--b">{brand.nameParts[1]}</span>
+      </p>
       <p className="brand__tagline">
         <span>{brand.tagline}</span>
       </p>

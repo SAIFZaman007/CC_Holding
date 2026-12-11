@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { App } from "./App";
-import { features, headline, notice } from "./content";
+import { brand, features, headline, notice } from "./content";
 
 describe("<App />", () => {
   it("exposes the headline as a single h1 with the full sentence", () => {
@@ -14,6 +14,11 @@ describe("<App />", () => {
     expect(screen.getByText(headline.script)).toBeInTheDocument();
     expect(screen.getByText(notice.lead)).toBeInTheDocument();
     expect(screen.getByText(notice.main)).toBeInTheDocument();
+  });
+
+  it("reads the two-tone wordmark as the brand name", () => {
+    const { container } = render(<App />);
+    expect(container.querySelector(".brand__wordmark")).toHaveTextContent(brand.name);
   });
 
   it("lists every feature once", () => {

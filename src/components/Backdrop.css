@@ -39,15 +39,15 @@
 .art--steam {
   top: calc(var(--uy) * 100);
   right: 0;
-  width: calc(var(--u) * 110);
-  aspect-ratio: 110 / 990;
+  width: calc(var(--u) * 210);
+  aspect-ratio: 210 / 990;
   background-image: url("../assets/art/m-steam.webp");
 }
 .art--bowl {
   bottom: 0;
   right: 0;
-  width: calc(var(--u) * 565);
-  aspect-ratio: 565 / 600;
+  width: calc(var(--u) * 582);
+  aspect-ratio: 582 / 600;
   background-image: url("../assets/art/m-bowl.webp");
 }
 .art--corner {
@@ -80,12 +80,17 @@
     aspect-ratio: 420 / 520;
     background-image: url("../assets/art/d-leaves.webp");
   }
+  /*
+   * Bowl and steam. On screens wider than the design (--slack > 0) the image grows so the bowl's left edge keeps the
+   * design's distance from the centred text: width = 620u * f with f = 1 + slack / (2 * 586u), where 586 is the
+   * bowl's width in the design. It also sinks a little as it grows, so the rim stays near the design's height.
+   */
   .art--right {
     top: auto;
-    bottom: 0;
+    bottom: calc(var(--slack) * -0.36);
     right: 0;
-    width: calc(var(--u) * 580);
-    aspect-ratio: 580 / 941;
+    width: calc(var(--u) * 620 + var(--slack) * 0.529);
+    aspect-ratio: 620 / 941;
     background-image: url("../assets/art/d-right.webp");
   }
   /* Fills the strip between the floor photo and the bowl when the screen is wider than the design. */

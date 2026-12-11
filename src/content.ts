@@ -2,6 +2,8 @@
 
 export const brand = {
   name: "Curry Crafted",
+  /** The wordmark is two-tone: emerald first word, gold second word. */
+  nameParts: ["Curry", "Crafted"],
   tagline: "Crafted with passion",
 } as const;
 

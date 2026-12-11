@@ -10,10 +10,14 @@
   --font-sans: "Jost", "Helvetica Neue", Arial, sans-serif;
 
   /* mobile */
-  --c-wordmark: linear-gradient(90deg, #44591a 0%, #4d6216 40%, #766a26 56%, #8a7a2e 100%);
-  --c-tagline: #b09a63;
-  --c-eyebrow: #b8955c;
-  --c-rule: #c9a76e;
+  /* wordmark: the box is the font's full line height, the capitals sit roughly between 25% and 80% */
+  --c-wm-a: linear-gradient(180deg, #3d5413 28%, #415510 45%, #39510b 62%, #274806 80%);
+  --c-wm-b: linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 0.16) 80%),
+    linear-gradient(90deg, #455313 0%, #505a15 20%, #615b22 38%, #675e21 100%);
+  --c-tagline: #a28b57;
+  --c-tag-rule: #8b763d;
+  --c-eyebrow: #af8c54;
+  --c-rule: #c8a86f;
   --c-bold: #e4d2b5;
   --c-rich: linear-gradient(180deg, #c49843 0%, #b78a3c 50%, #a67a33 100%);
   --c-unf: #e3d4bb;
@@ -29,7 +33,7 @@
   --c-icon: #d8d0bd;
   --frame-w: 1.5px;
   --ring-w: 1.6;
-  --rule-w: 3px;
+  --rule-w: 2px;
   --bg-mid: #020903;
   --bg-edge: #000402;
   --star-scale: 0.78;
@@ -41,8 +45,10 @@
 
 @media (min-aspect-ratio: 23/20) and (min-width: 640px) {
   :root {
-    --c-wordmark: linear-gradient(90deg, #3d8a06 0%, #468f09 36%, #c4952f 54%, #d4a238 100%);
-    --c-tagline: #dfb146;
+    --c-wm-a: linear-gradient(180deg, #478d07 28%, #448d05 45%, #3d8602 62%, #337e02 80%);
+    --c-wm-b: linear-gradient(180deg, #d09d34 28%, #cb9932 45%, #cd9a31 62%, #c79326 80%);
+    --c-tagline: #d9ab42;
+    --c-tag-rule: #b98a36;
     --c-eyebrow: #dea545;
     --c-rule: #f0b84f;
     --c-bold: #f1e3c8;
