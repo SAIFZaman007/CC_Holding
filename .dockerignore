@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+.git
+.github
+.env
+.env.*
+!.env.example
+design
+tools
+*.md
+!README.md
+Dockerfile
+.dockerignore

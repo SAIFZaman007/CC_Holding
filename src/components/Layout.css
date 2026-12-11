@@ -1,0 +1,50 @@
+/*
+ * Scale-unit layout. Sizes are `calc(var(--u) * N)` and vertical positions `calc(var(--uy) * N)`, where N is a
+ * pixel measurement taken from the design (900x1600 mobile, 1672x941 desktop). --u follows the width, so type and
+ * artwork keep the design's proportions; --uy may grow up to 25% when the screen is taller than the design, so
+ * the composition fills the screen the way the design fills its canvas. Small text has a pixel floor.
+ *
+ * Desktop composition: wide screens (aspect ratio >= 1.15, at least 640px wide). Keep the media query in sync
+ * with styles/tokens.css and the <source media> in components/Brand.tsx.
+ */
+.holding {
+  --u: min(calc(100vw / 900), max(calc(100svh / 1600), 0.4px));
+  --uy: min(max(var(--u), calc(100svh / 1600)), calc(var(--u) * 1.25));
+  /* Extra width on screens wider than the design: the text stack follows the bowl, the features drift a little. */
+  --sx: 0px;
+  --fx: 0px;
+  position: relative;
+  background: radial-gradient(ellipse 80% 75% at 50% 42%, var(--bg-mid) 0%, var(--bg-edge) 100%);
+  min-height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.stage {
+  position: relative;
+  width: calc(var(--u) * 900);
+  height: calc(var(--uy) * 1600);
+  --cx: 450;
+}
+
+@media (min-aspect-ratio: 23/20) and (min-width: 640px) {
+  .holding {
+    --u: min(calc(100vw / 1672), max(calc(100svh / 941), 0.42px));
+    --uy: min(max(var(--u), calc(100svh / 941)), calc(var(--u) * 1.25));
+    --slack: max(0px, calc(100vw - var(--u) * 1672));
+    --sx: calc(var(--slack) * 0.85);
+    --fx: calc(var(--slack) * 0.4);
+  }
+  .stage {
+    width: 100%;
+    height: calc(var(--uy) * 941);
+    --cx: 819;
+  }
+}
+
+.column {
+  position: absolute;
+  inset: 0;
+}

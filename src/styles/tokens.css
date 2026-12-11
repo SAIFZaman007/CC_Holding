@@ -1,0 +1,72 @@
+/*
+ * Colours sampled from the two supplied designs. The mobile design is rendered dimmer and more muted than the
+ * desktop one, so each layout has its own palette. Keep the media query in sync with components/Layout.css.
+ */
+:root {
+  /* page background: lit centre fading to a darker edge, as in the designs */
+  --bg: #000402;
+
+  --font-serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+
+  /* mobile */
+  --c-wordmark: linear-gradient(90deg, #44591a 0%, #4d6216 40%, #766a26 56%, #8a7a2e 100%);
+  --c-tagline: #b09a63;
+  --c-eyebrow: #b8955c;
+  --c-rule: #c9a76e;
+  --c-bold: #e4d2b5;
+  --c-rich: linear-gradient(180deg, #c49843 0%, #b78a3c 50%, #a67a33 100%);
+  --c-unf: #e3d4bb;
+  --c-stop: #c49a4a;
+  --c-script-a: #b39052;
+  --c-script-b: #9a7842;
+  --c-rays: #bb9149;
+  --c-frame: #957b50;
+  --c-lead: #ad966d;
+  --c-main: #bb9358;
+  --c-feat: #cdc8ba;
+  --c-ring: #5e4d2a;
+  --c-icon: #d8d0bd;
+  --frame-w: 1.5px;
+  --ring-w: 1.6;
+  --rule-w: 3px;
+  --bg-mid: #020903;
+  --bg-edge: #000402;
+  --star-scale: 0.78;
+  --w-eyebrow: 400;
+  --w-lead: 400;
+  --w-main: 400;
+  --w-feat: 400;
+}
+
+@media (min-aspect-ratio: 23/20) and (min-width: 640px) {
+  :root {
+    --c-wordmark: linear-gradient(90deg, #3d8a06 0%, #468f09 36%, #c4952f 54%, #d4a238 100%);
+    --c-tagline: #dfb146;
+    --c-eyebrow: #dea545;
+    --c-rule: #f0b84f;
+    --c-bold: #f1e3c8;
+    --c-rich: linear-gradient(180deg, #d4a244 0%, #c8963a 50%, #b88232 100%);
+    --c-unf: #f2e5cb;
+    --c-stop: #e2a53f;
+    --c-script-a: #dba541;
+    --c-script-b: #c78f33;
+    --c-rays: #dba342;
+    --c-frame: #f0b84f;
+    --c-lead: #d3a64f;
+    --c-main: #dca243;
+    --c-feat: #e0d7c6;
+    --c-ring: #c4963a;
+    --c-icon: #f1e6cd;
+    --frame-w: 1.8px;
+    --ring-w: 1.7;
+    --rule-w: 1.8px;
+    --bg-mid: #000b02;
+    --bg-edge: #010602;
+    --star-scale: 1;
+    --w-eyebrow: 400;
+    --w-lead: 400;
+    --w-main: 500;
+    --w-feat: 400;
+  }
+}

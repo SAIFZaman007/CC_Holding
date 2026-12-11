@@ -1,0 +1,122 @@
+.features {
+  position: absolute;
+  /* mobile: bottom-left of the 900 x 1600 design */
+  left: calc(var(--u) * 56 + var(--fx));
+  top: calc(var(--uy) * 1121.3);
+}
+
+.feature {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 19);
+  height: calc(var(--uy) * 98.8);
+}
+
+.feature__icon {
+  flex: none;
+  position: relative;
+  width: calc(var(--u) * 69);
+  height: calc(var(--u) * 69);
+  color: var(--c-icon);
+}
+.feature__icon svg {
+  /* covers the ring's full outer box; the traced artwork is already sized and centred for it */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.feature__ring {
+  stroke: var(--c-ring);
+  stroke-width: var(--ring-w);
+}
+
+.feature__text {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-weight: var(--w-feat);
+  font-size: max(calc(var(--u) * 18.3), 9px);
+  letter-spacing: 0.17em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--c-feat);
+}
+
+/* On narrow phones the pixel floor makes the text wider than the design; tighten the tracking so it clears the bowl. */
+@media (max-width: 440px) {
+  .feature__text {
+    letter-spacing: 0.11em;
+  }
+}
+
+/* short hairlines under the icon and under the text, between rows (the text one is as long as that row's text) */
+.feature:not(:last-child)::before,
+.feature:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+}
+.feature:not(:last-child)::before {
+  left: calc(var(--u) * 3.3);
+  width: calc(var(--u) * 62.4);
+  background: rgba(201, 162, 75, 0.14);
+}
+.feature:not(:last-child)::after {
+  left: calc(var(--u) * 88);
+  width: calc(var(--u) * 88);
+  background: linear-gradient(90deg, rgba(201, 162, 75, 0.14) 80%, rgba(201, 162, 75, 0));
+}
+.feature:nth-child(2):not(:last-child)::after {
+  width: calc(var(--u) * 102);
+}
+
+@media (min-aspect-ratio: 23/20) and (min-width: 640px) {
+  .features {
+    left: calc(var(--u) * 86 + var(--fx));
+    top: calc(var(--uy) * 518.9);
+  }
+  .feature {
+    gap: calc(var(--u) * 23.7);
+    height: calc(var(--uy) * 101);
+  }
+  .feature__icon {
+    width: calc(var(--u) * 74);
+    height: calc(var(--u) * 74);
+  }
+  .feature__text {
+    position: relative;
+    top: calc(var(--uy) * 1.8);
+    font-size: max(calc(var(--u) * 19.5), 9px);
+  }
+  /* the poster's middle row sits a little lower than an even spacing would put it */
+  .feature:nth-child(2) .feature__icon {
+    top: calc(var(--uy) * 1.7);
+  }
+  .feature:nth-child(2) .feature__text {
+    top: calc(var(--uy) * 8);
+  }
+  .feature:nth-child(3) .feature__text {
+    top: calc(var(--uy) * 2);
+  }
+  .feature:not(:last-child)::before,
+  .feature:not(:last-child)::after {
+    bottom: -2px;
+    background-color: transparent;
+  }
+  .feature:not(:last-child)::before {
+    left: calc(var(--u) * 0.7);
+    width: calc(var(--u) * 72);
+    background: rgba(214, 160, 60, 0.3);
+  }
+  .feature:not(:last-child)::after {
+    left: calc(var(--u) * 97.7);
+    width: calc(var(--u) * 92);
+    background: linear-gradient(90deg, rgba(214, 160, 60, 0.3) 85%, rgba(214, 160, 60, 0));
+  }
+  .feature:nth-child(2):not(:last-child)::after {
+    width: calc(var(--u) * 106);
+  }
+}

@@ -1,0 +1,45 @@
+.script {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* visually hidden, still read by assistive technology */
+.script__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.script__art {
+  position: absolute;
+  display: block;
+  overflow: visible;
+}
+
+/* positions and sizes are the traced box's own pixels on the design canvas */
+.script__art--mobile {
+  left: calc(var(--u) * 215 + var(--sx));
+  top: calc(var(--uy) * 855);
+  width: calc(var(--u) * 435);
+  height: calc(var(--u) * 105);
+}
+.script__art--desktop {
+  display: none;
+  left: calc(var(--u) * 612 + var(--sx));
+  top: calc(var(--uy) * 570);
+  width: calc(var(--u) * 398);
+  height: calc(var(--u) * 98);
+}
+
+@media (min-aspect-ratio: 23/20) and (min-width: 640px) {
+  .script__art--mobile {
+    display: none;
+  }
+  .script__art--desktop {
+    display: block;
+  }
+}

@@ -1,0 +1,111 @@
+/* Decorative photography. Only the layers for the active layout are requested by the browser. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.art {
+  position: absolute;
+  display: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* ---------- Mobile (portrait) ---------- */
+.art--leaves,
+.art--trunk,
+.art--steam,
+.art--bowl,
+.art--corner {
+  display: block;
+}
+
+.art--leaves {
+  top: 0;
+  left: 0;
+  width: calc(var(--u) * 250);
+  aspect-ratio: 250 / 455;
+  background-image: url("../assets/art/m-leaves.webp");
+}
+.art--trunk {
+  top: calc(var(--uy) * 462);
+  left: 0;
+  width: calc(var(--u) * 140);
+  aspect-ratio: 140 / 588;
+  background-image: url("../assets/art/m-trunk.webp");
+}
+.art--steam {
+  top: calc(var(--uy) * 100);
+  right: 0;
+  width: calc(var(--u) * 110);
+  aspect-ratio: 110 / 990;
+  background-image: url("../assets/art/m-steam.webp");
+}
+.art--bowl {
+  bottom: 0;
+  right: 0;
+  width: calc(var(--u) * 565);
+  aspect-ratio: 565 / 600;
+  background-image: url("../assets/art/m-bowl.webp");
+}
+.art--corner {
+  bottom: 0;
+  left: 0;
+  width: calc(var(--u) * 460);
+  aspect-ratio: 460 / 192;
+  background-image: url("../assets/art/m-corner.webp");
+}
+
+/* ---------- Desktop (landscape) ---------- */
+@media (min-aspect-ratio: 23/20) and (min-width: 640px) {
+  .art--trunk,
+  .art--steam,
+  .art--bowl,
+  .art--corner {
+    display: none;
+  }
+  .art--leaves,
+  .art--right,
+  .art--floor {
+    display: block;
+  }
+
+  /* Anchored to the viewport edges so the photography reaches them at any aspect ratio. */
+  .art--leaves {
+    top: 0;
+    left: 0;
+    width: calc(var(--u) * 420);
+    aspect-ratio: 420 / 520;
+    background-image: url("../assets/art/d-leaves.webp");
+  }
+  .art--right {
+    top: auto;
+    bottom: 0;
+    right: 0;
+    width: calc(var(--u) * 580);
+    aspect-ratio: 580 / 941;
+    background-image: url("../assets/art/d-right.webp");
+  }
+  /* Fills the strip between the floor photo and the bowl when the screen is wider than the design. */
+  .art--cloth {
+    display: block;
+    left: calc(var(--u) * 620);
+    right: 0;
+    bottom: 0;
+    height: calc(var(--u) * 123);
+    background-image: url("../assets/art/d-cloth.webp");
+    background-repeat: repeat-x;
+    background-size: calc(var(--u) * 940) 100%;
+    background-position: left bottom;
+    mask-image: linear-gradient(90deg, transparent, #000 calc(var(--u) * 80));
+  }
+  .art--floor {
+    left: 0;
+    bottom: 0;
+    width: calc(var(--u) * 1112);
+    aspect-ratio: 1112 / 123;
+    background-image: url("../assets/art/d-floor.webp");
+  }
+}
