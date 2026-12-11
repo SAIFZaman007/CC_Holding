@@ -96,7 +96,12 @@ layer(D, (1052, 0, 1672, 941),  "d-right",  dict(left=160, top=70), scale=2, qua
                ("bright", (1052, 600, 1064, 664)),
                ("gold", (1052, 664, 1080, 782)),     # notice-box side and corners
                ("gold", (1052, 714, 1089, 730))])    # notice-box tick
-layer(D, (0, 818, 1112, 941),   "d-floor",  dict(top=50, right=170))
+# spice bowl, bottom-left: its outline (traced from the poster, 2 px outside the rim) stays fully opaque so the rim is
+# not caught by the cloth strip's top fade
+SPICE_BOWL_D = [(0, 838), (16, 835), (32, 832), (48, 830), (64, 829), (80, 829), (96, 831), (112, 833), (128, 836),
+                (136, 840), (144, 842), (152, 846), (160, 852), (168, 859), (176, 869), (179, 877), (180, 885),
+                (181, 893), (180, 901), (179, 909), (177, 917), (176, 925), (173, 933), (172, 941), (0, 941)]
+layer(D, (0, 818, 1112, 941),   "d-floor",  dict(top=50, right=170), scale=2, quality=86, keep=[(SPICE_BOWL_D, 1)])
 # seamless strip of the green cloth (mirrored copy appended), tiled sideways on screens wider than the design
 _c = D.crop((620, 818, 1090, 941)).convert("RGB"); _t = Image.new("RGB", (940, _c.height))
 _t.paste(_c, (0, 0)); _t.paste(_c.transpose(Image.FLIP_LEFT_RIGHT), (470, 0))
@@ -116,7 +121,10 @@ BOWL_ABOVE_RIM = [(318, 1000), (900, 1000), (900, 1044), (880, 1045), (840, 1041
                   (366, 1215), (357, 1235), (347, 1255), (346, 1270), (318, 1270)]
 layer(M, (318, 1000, 900, 1600),"m-bowl",   dict(left=24, top=40), erase_poly=BOWL_ABOVE_RIM, poly_blur=1.5, scale=2,
       quality=84, inpaint=[("gold", (630, 1062, 728, 1074)), ("bright", (318, 1100, 344, 1420))])
-layer(M, (0, 1408, 460, 1600),  "m-corner", dict(top=36, right=90))
+SPICE_BOWL_M = [(0, 1425), (12, 1422), (24, 1420), (42, 1419), (60, 1420), (78, 1420), (84, 1424), (90, 1426),
+                (96, 1429), (102, 1432), (108, 1434), (114, 1440), (120, 1446), (126, 1453), (132, 1464), (135, 1475),
+                (136, 1486), (132, 1500), (129, 1520), (124, 1540), (118, 1600), (0, 1600)]
+layer(M, (0, 1408, 460, 1600),  "m-corner", dict(top=36, right=90), scale=2, quality=86, keep=[(SPICE_BOWL_M, 1)])
 
 def emblem(src, box, name, scale=2):
     """Logo mark (CC + steam + spoon) as drawn in each poster. The dark backdrop is keyed out by brightness,
